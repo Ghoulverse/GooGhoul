@@ -1,10 +1,21 @@
-import { Routes, Route } from 'react-router'
-import Home from './pages/Home'
+import GhostMascot from '@/components/GhostMascot';
+import AmbientParticles from '@/components/AmbientParticles';
+import Home from '@/pages/Home';
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-    </Routes>
-  )
+    <>
+      {/* Noise texture overlay */}
+      <div className="noise-overlay" />
+
+      {/* Ambient floating particles */}
+      <AmbientParticles />
+
+      {/* The interactive ghost mascot */}
+      <GhostMascot />
+
+      {/* Page content */}
+      <Home />
+    </>
+  );
 }
