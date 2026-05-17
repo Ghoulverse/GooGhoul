@@ -6,14 +6,18 @@ import { Twitter, Instagram, Youtube, ChevronDown, Droplets, Skull, Heart, Spark
 gsap.registerPlugin(ScrollTrigger);
 
 const OTHER_GHOULS = [
-  { name: 'ZEN GHOUL', icon: '🧘', color: '#a855f7', realm: 'The Tranquil Gardens' },
-  { name: 'PARTY GHOUL', icon: '🎉', color: '#ff00ff', realm: 'The Neon District' },
-  { name: 'TRADIE GHOUL', icon: '🔧', color: '#eab308', realm: 'The Industrial Wastes' },
-  { name: 'GARDEN GHOUL', icon: '🌿', color: '#22c55e', realm: 'The Verdant Wilds' },
-  { name: 'BEAUTY GHOUL', icon: '💄', color: '#ec4899', realm: 'The Glamour Dimension' },
+  { name: 'ZEN GHOUL', icon: '🧘', color: '#a855f7', realm: 'The Tranquil Gardens', domain: 'https://www.zenghoul.com' },
+  { name: 'PARTY GHOUL', icon: '🎉', color: '#ff00ff', realm: 'The Neon District', domain: 'https://www.partyghoul.com' },
+  { name: 'TRADIE GHOUL', icon: '🔧', color: '#eab308', realm: 'The Industrial Wastes', domain: 'https://www.tradieghoul.com' },
+  { name: 'GARDEN GHOUL', icon: '🌿', color: '#22c55e', realm: 'The Verdant Wilds', domain: 'https://www.gardenghoul.com' },
+  { name: 'BEAUTY GHOUL', icon: '💄', color: '#ec4899', realm: 'The Glamour Dimension', domain: 'https://www.beautyghoul.com' },
   { name: 'SCHOLAR GHOUL', icon: '📚', color: '#f97316', realm: 'The Infinite Library' },
   { name: 'BABY GHOUL', icon: '🍼', color: '#3b82f6', realm: 'The Playful Realm' },
 ];
+
+const getGhoulUrl = (g: typeof OTHER_GHOULS[0]) => {
+  return g.domain || `https://www.ghoulverse.com/ghouls/${g.name.toLowerCase().replace(' ghoul', '')}/`;
+};
 
 export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -287,7 +291,7 @@ export default function Home() {
             {OTHER_GHOULS.map((g) => (
               <a
                 key={g.name}
-                href={`https://www.ghoulverse.com/ghouls/${g.name.toLowerCase().replace(' ghoul', '')}/`}
+                href={getGhoulUrl(g)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="reveal glass-card rounded-xl p-4 text-center group hover:border-ghoul-cyan/20 transition-all duration-300 hover:-translate-y-1"
