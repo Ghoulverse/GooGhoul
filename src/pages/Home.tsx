@@ -12,7 +12,7 @@ const OTHER_GHOULS = [
   { name: 'GARDEN GHOUL', icon: '🌿', color: '#22c55e', realm: 'The Verdant Wilds', domain: 'https://www.gardenghoul.com' },
   { name: 'BEAUTY GHOUL', icon: '💄', color: '#ec4899', realm: 'The Glamour Dimension', domain: 'https://www.beautyghoul.com' },
   { name: 'SCHOLAR GHOUL', icon: '📚', color: '#f97316', realm: 'The Infinite Library' },
-  { name: 'BABY GHOUL', icon: '🍼', color: '#3b82f6', realm: 'The Playful Realm' },
+  { name: 'TODDLER GHOUL', icon: '🧒', color: '#3b82f6', realm: 'The Playful Realm' },
 ];
 
 const getGhoulUrl = (g: typeof OTHER_GHOULS[0]) => {
