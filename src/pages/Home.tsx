@@ -6,17 +6,22 @@ import { Twitter, Instagram, Youtube, ChevronDown, Droplets, Skull, Heart, Spark
 gsap.registerPlugin(ScrollTrigger);
 
 const OTHER_GHOULS = [
-  { name: 'ZEN GHOUL', icon: '🧘', color: '#a855f7', realm: 'The Tranquil Gardens', domain: 'https://www.zenghoul.com' },
+  { name: 'GOO GHOUL', icon: '👻', color: '#ff00ff', realm: 'The Goo Dimension', domain: 'https://www.ghoulverse.com/ghouls/goo/' },
   { name: 'PARTY GHOUL', icon: '🎉', color: '#ff00ff', realm: 'The Neon District', domain: 'https://www.partyghoul.com' },
-  { name: 'TRADIE GHOUL', icon: '🔧', color: '#eab308', realm: 'The Industrial Wastes', domain: 'https://www.tradieghoul.com' },
-  { name: 'GARDEN GHOUL', icon: '🌿', color: '#22c55e', realm: 'The Verdant Wilds', domain: 'https://www.gardenghoul.com' },
   { name: 'BEAUTY GHOUL', icon: '💄', color: '#ec4899', realm: 'The Glamour Dimension', domain: 'https://www.beautyghoul.com' },
-  { name: 'SCHOLAR GHOUL', icon: '📚', color: '#f97316', realm: 'The Infinite Library' },
-  { name: 'TODDLER GHOUL', icon: '🧒', color: '#3b82f6', realm: 'The Playful Realm' },
+  { name: 'GARDEN GHOUL', icon: '🌿', color: '#22c55e', realm: 'The Verdant Wilds', domain: 'https://www.gardenghoul.com' },
+  { name: 'ZEN GHOUL', icon: '🧘', color: '#a855f7', realm: 'The Tranquil Gardens', domain: 'https://www.zenghoul.com' },
+  { name: 'TRADIE GHOUL', icon: '🔧', color: '#eab308', realm: 'The Industrial Wastes', domain: 'https://www.tradieghoul.com' },
+  { name: 'GEEK GHOUL', icon: '💻', color: '#00d4ff', realm: 'The Mainframe', domain: 'https://www.geekghoul.com' },
+  { name: 'SPORT GHOUL', icon: '🏆', color: '#f97316', realm: 'The Arena', domain: '' },
+  { name: 'GOO GOO', icon: '🍼', color: '#3b82f6', realm: 'The Nursery', domain: '' },
+  { name: 'KID GHOUL', icon: '🧒', color: '#ef4444', realm: 'The Playground', domain: '' },
+  { name: 'TEEN GHOUL', icon: '🎧', color: '#8b5cf6', realm: 'The Hangout', domain: '' },
+  { name: 'SCHOLAR GHOUL', icon: '📚', color: '#f97316', realm: 'The Infinite Library', domain: '' },
 ];
 
 const getGhoulUrl = (g: typeof OTHER_GHOULS[0]) => {
-  return g.domain || `https://www.ghoulverse.com/ghouls/${g.name.toLowerCase().replace(' ghoul', '')}/`;
+  return g.domain || `https://www.ghoulverse.com/ghouls/${g.name.toLowerCase().replace(' ghoul', '').replace(' ', '')}/`;
 };
 
 export default function Home() {
@@ -25,6 +30,7 @@ export default function Home() {
   const productRef = useRef<HTMLDivElement>(null);
   const universeRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<HTMLDivElement>(null);
+  const investorRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const heroTextRef = useRef<HTMLDivElement>(null);
   const heroGhostRef = useRef<HTMLImageElement>(null);
@@ -52,7 +58,7 @@ export default function Home() {
         });
       }
 
-      const sections = [meetRef, productRef, universeRef, gameRef, ctaRef];
+      const sections = [meetRef, productRef, universeRef, gameRef, investorRef, ctaRef];
       sections.forEach((ref) => {
         if (ref.current) {
           gsap.from(ref.current.querySelectorAll('.reveal'), {
@@ -83,15 +89,23 @@ export default function Home() {
             <Ghost className="w-5 h-5 text-ghoul-cyan" />
             <span className="font-creepster text-lg text-ghoul-cyan tracking-wider">GOO GHOUL</span>
           </div>
-          <a
-            href="https://www.ghoulverse.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-ghoul-muted hover:text-ghoul-cyan transition-colors"
-          >
-            Enter the GHOULVERSE
-            <ExternalLink className="w-3 h-3" />
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href="#investors"
+              className="hidden md:flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-ghoul-muted hover:text-ghoul-cyan transition-colors"
+            >
+              Investors
+            </a>
+            <a
+              href="https://www.ghoulverse.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-ghoul-muted hover:text-ghoul-cyan transition-colors"
+            >
+              Enter the GHOULVERSE
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -282,7 +296,7 @@ export default function Home() {
               You Are Not Alone
             </h2>
             <p className="reveal text-ghoul-muted max-w-2xl mx-auto">
-              GOO GHOUL is just one of eight legendary entities in the GHOULVERSE.
+              GOO GHOUL is just one of twelve legendary entities in the GHOULVERSE.
               Each realm has its own master. Discover them all.
             </p>
           </div>
@@ -339,7 +353,7 @@ export default function Home() {
             </h2>
             <p className="reveal text-ghoul-muted max-w-xl mx-auto mb-8 relative z-10">
               Pilot GOO GHOUL through the Void in this epic endless runner. Battle real bacteria,
-              unlock all 8 ghouls, and claim your place on the leaderboard.
+              unlock all 12 ghouls, and claim your place on the leaderboard.
             </p>
             <a
               href="https://www.ghoulverse.com/play/"
@@ -350,6 +364,60 @@ export default function Home() {
             >
               <Gamepad2 className="w-5 h-5" />
               Play Now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== INVESTOR RELATIONS ===== */}
+      <section ref={investorRef} id="investors" className="relative py-24 md:py-32 px-4">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="reveal inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-[0.2em] uppercase border border-ghoul-cyan/20 text-ghoul-cyan bg-ghoul-cyan/5 mb-4">
+              Investor Relations
+            </span>
+            <h2 className="reveal font-creepster text-4xl md:text-6xl gradient-text mb-4">
+              Invest in the GHOULVERSE
+            </h2>
+            <p className="reveal text-ghoul-muted max-w-2xl mx-auto">
+              The Pixar of household science. 12 ghouls. Character IP first. Products last.
+            </p>
+          </div>
+
+          <div className="reveal grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="glass-card rounded-2xl p-6 text-center">
+              <h3 className="font-creepster text-2xl text-ghoul-cyan mb-2">Funding Ask</h3>
+              <p className="text-ghoul-text text-lg font-semibold">$250,000 AUD</p>
+              <p className="text-ghoul-muted text-sm">20% equity at $1,250,000 pre-money</p>
+            </div>
+            <div className="glass-card rounded-2xl p-6 text-center">
+              <h3 className="font-creepster text-2xl text-ghoul-purple mb-2">ROI Target</h3>
+              <p className="text-ghoul-text text-lg font-semibold">5–8x over 3–5 years</p>
+              <p className="text-ghoul-muted text-sm">(40–70% IRR)</p>
+            </div>
+            <div className="glass-card rounded-2xl p-6 text-center">
+              <h3 className="font-creepster text-2xl text-ghoul-gold mb-2">Revenue Projection</h3>
+              <p className="text-ghoul-text text-sm font-semibold">Year 1: $200K</p>
+              <p className="text-ghoul-text text-sm font-semibold">Year 2: $560K</p>
+              <p className="text-ghoul-text text-sm font-semibold">Year 3: $1.2M</p>
+            </div>
+          </div>
+
+          <div className="reveal glass-card rounded-2xl p-8 text-center mb-12">
+            <h3 className="font-creepster text-2xl text-ghoul-cyan mb-4">Traction</h3>
+            <p className="text-ghoul-muted text-sm md:text-base max-w-2xl mx-auto">
+              6 sites live | GOO GHOUL™ trademark accepted | Game live | Seeking partnerships
+            </p>
+          </div>
+
+          <div className="reveal text-center">
+            <a
+              href="mailto:investors@ghoulverse.com"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-ghoul-bg tracking-wider uppercase transition-all hover:scale-105"
+              style={{ background: 'linear-gradient(135deg, #00d4ff, #a855f7, #ff00ff)' }}
+            >
+              Request Deck
+              <ArrowRight className="w-4 h-4" />
             </a>
           </div>
         </div>
