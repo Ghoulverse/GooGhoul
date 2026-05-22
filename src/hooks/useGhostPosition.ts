@@ -8,6 +8,8 @@ interface GhostPosition {
 }
 
 export function useGhostPosition(): GhostPosition {
+  const TRAIL_OFFSET = 80;
+
   const [position, setPosition] = useState<GhostPosition>({
     x: typeof window !== 'undefined' ? window.innerWidth / 2 - 80 : 0,
     y: typeof window !== 'undefined' ? window.innerHeight / 2 - 80 : 0,
@@ -24,8 +26,8 @@ export function useGhostPosition(): GhostPosition {
   const handleMouseMove = useCallback((e: MouseEvent) => {
     const ghostSize = window.innerWidth < 768 ? 100 : 160;
     targetRef.current = {
-      x: Math.max(20, Math.min(window.innerWidth - ghostSize - 20, e.clientX - ghostSize / 2)),
-      y: Math.max(20, Math.min(window.innerHeight - ghostSize - 20, e.clientY - ghostSize / 2)),
+      x: Math.max(20, Math.min(window.innerWidth - ghostSize - 20, e.clientX - ghostSize / 2 + TRAIL_OFFSET)),
+      y: Math.max(20, Math.min(window.innerHeight - ghostSize - 20, e.clientY - ghostSize / 2 + TRAIL_OFFSET)),
     };
     lastMoveTime.current = Date.now();
   }, []);
@@ -34,8 +36,8 @@ export function useGhostPosition(): GhostPosition {
     const touch = e.touches[0];
     const ghostSize = window.innerWidth < 768 ? 100 : 160;
     targetRef.current = {
-      x: Math.max(20, Math.min(window.innerWidth - ghostSize - 20, touch.clientX - ghostSize / 2)),
-      y: Math.max(20, Math.min(window.innerHeight - ghostSize - 20, touch.clientY - ghostSize / 2)),
+      x: Math.max(20, Math.min(window.innerWidth - ghostSize - 20, touch.clientX - ghostSize / 2 + TRAIL_OFFSET)),
+      y: Math.max(20, Math.min(window.innerHeight - ghostSize - 20, touch.clientY - ghostSize / 2 + TRAIL_OFFSET)),
     };
     lastMoveTime.current = Date.now();
   }, []);
@@ -45,8 +47,8 @@ export function useGhostPosition(): GhostPosition {
     const friction = 0.85;
 
     const animate = () => {
-      const dx = targetRef.current.x - currentRef.current.x;
-      const dy = targetRef.current.y - currentRef.current.y;
+      const dx = (targetRef.current.x + TRAIL_OFFSET) - currentRef.current.x;
+      const dy = (targetRef.current.y + TRAIL_OFFSET) - currentRef.current.y;
 
       velocityRef.current.x = (velocityRef.current.x + dx * spring) * friction;
       velocityRef.current.y = (velocityRef.current.y + dy * spring) * friction;
