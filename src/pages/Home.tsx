@@ -494,6 +494,14 @@ export default function Home() {
             </a>
           </div>
 
+          <div className="reveal mb-4 flex items-center justify-center gap-3 text-[10px] tracking-wider uppercase text-[#78716c]/30">
+            <a href="/privacy.html" className="hover:text-[#00f0ff] transition-colors">Privacy Policy</a>
+            <span>|</span>
+            <a href="/terms.html" className="hover:text-[#00f0ff] transition-colors">Terms of Service</a>
+            <span>|</span>
+            <a href="/cookies.html" className="hover:text-[#00f0ff] transition-colors">Cookie Policy</a>
+          </div>
+
           <p className="reveal text-ghoul-muted/40 text-sm">
             &copy; 2025 <span className="font-creepster text-ghoul-cyan/60">GOO GHOUL</span> — All ectoplasm reserved.
           </p>
