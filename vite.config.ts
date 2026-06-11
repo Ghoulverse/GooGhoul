@@ -9,7 +9,6 @@ const ROOT = fs.realpathSync(process.cwd())
 
 export default defineConfig({
   root: ROOT,
-  base: './',
   plugins: [inspectAttr(), react()],
   server: {
     port: 3000,

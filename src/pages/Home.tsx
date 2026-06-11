@@ -95,7 +95,7 @@ export default function Home() {
               className="hidden md:flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-ghoul-muted hover:text-ghoul-cyan transition-colors"
             >
               Investors
-            </a>
+            </div>
             <a
               href="https://www.ghoulverse.com"
               target="_blank"
@@ -104,7 +104,7 @@ export default function Home() {
             >
               Enter the GHOULVERSE
               <ExternalLink className="w-3 h-3" />
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -315,7 +315,7 @@ export default function Home() {
                 </div>
                 <h3 className="font-creepster text-sm text-ghoul-text mb-0.5">{g.name}</h3>
                 <p className="text-ghoul-muted/60 text-[10px] uppercase tracking-wider">{g.realm}</p>
-              </a>
+              </div>
             ))}
           </div>
 
@@ -329,7 +329,7 @@ export default function Home() {
             >
               Enter the GHOULVERSE
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </div>
           </div>
         </div>
       </section>
@@ -364,7 +364,7 @@ export default function Home() {
             >
               <Gamepad2 className="w-5 h-5" />
               Play Now
-            </a>
+            </div>
           </div>
         </div>
       </section>
@@ -418,7 +418,7 @@ export default function Home() {
             >
               Request Deck
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </div>
           </div>
         </div>
       </section>
@@ -457,17 +457,17 @@ export default function Home() {
 
           <div className="reveal flex items-center justify-center gap-4 mb-10">
             {[Twitter, Instagram, Youtube].map((Icon, i) => (
-              <a
+              <div
                 key={i}
-                href="#"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:border-ghoul-cyan/50"
+                className="w-10 h-10 rounded-full flex items-center justify-center opacity-40 cursor-default"
+                title="Coming soon"
                 style={{
                   background: 'rgba(10, 10, 18, 0.8)',
                   border: '1px solid rgba(100, 116, 139, 0.2)',
                 }}
               >
                 <Icon className="w-4 h-4 text-ghoul-muted" />
-              </a>
+              </div>
             ))}
           </div>
 
@@ -481,7 +481,7 @@ export default function Home() {
             >
               <Ghost className="w-3 h-3" />
               Explore the GHOULVERSE
-            </a>
+            </div>
             <span className="text-ghoul-muted/30 hidden sm:inline">|</span>
             <a
               href="https://www.ghoulverse.com/play/"
@@ -491,7 +491,7 @@ export default function Home() {
             >
               <Gamepad2 className="w-3 h-3" />
               Play GOO RUNNER
-            </a>
+            </div>
           </div>
 
           <div className="reveal mb-4 flex items-center justify-center gap-3 text-[10px] tracking-wider uppercase text-[#78716c]/30">
