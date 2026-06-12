@@ -17,7 +17,7 @@ const OTHER_GHOULS = [
   { name: 'GOO GOO', icon: '🍼', color: '#3b82f6', realm: 'The Nursery', domain: '' },
   { name: 'KID GHOUL', icon: '🧒', color: '#ef4444', realm: 'The Playground', domain: '' },
   { name: 'TEEN GHOUL', icon: '🎧', color: '#8b5cf6', realm: 'The Hangout', domain: '' },
-  { name: 'SCHOLAR GHOUL', icon: '📚', color: '#f97316', realm: 'The Infinite Library', domain: '' },
+  { name: 'BOOK GHOUL', icon: '📚', color: '#f97316', realm: 'The Infinite Library', domain: '' },
 ];
 
 const getGhoulUrl = (g: typeof OTHER_GHOULS[0]) => {
@@ -95,7 +95,7 @@ export default function Home() {
               className="hidden md:flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-ghoul-muted hover:text-ghoul-cyan transition-colors"
             >
               Investors
-            </div>
+            </a>
             <a
               href="https://www.ghoulverse.com"
               target="_blank"
@@ -104,7 +104,7 @@ export default function Home() {
             >
               Enter the GHOULVERSE
               <ExternalLink className="w-3 h-3" />
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -315,7 +315,7 @@ export default function Home() {
                 </div>
                 <h3 className="font-creepster text-sm text-ghoul-text mb-0.5">{g.name}</h3>
                 <p className="text-ghoul-muted/60 text-[10px] uppercase tracking-wider">{g.realm}</p>
-              </div>
+              </a>
             ))}
           </div>
 
@@ -329,7 +329,7 @@ export default function Home() {
             >
               Enter the GHOULVERSE
               <ArrowRight className="w-4 h-4" />
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -364,7 +364,7 @@ export default function Home() {
             >
               <Gamepad2 className="w-5 h-5" />
               Play Now
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -380,7 +380,7 @@ export default function Home() {
               Invest in the GHOULVERSE
             </h2>
             <p className="reveal text-ghoul-muted max-w-2xl mx-auto">
-              The Pixar of household science. 12 ghouls. Character IP first. Products last.
+              The Pixar of consumer characters. 12 ghouls. Promote aligned products first. Launch owned products next.
             </p>
           </div>
 
@@ -406,7 +406,7 @@ export default function Home() {
           <div className="reveal glass-card rounded-2xl p-8 text-center mb-12">
             <h3 className="font-creepster text-2xl text-ghoul-cyan mb-4">Traction</h3>
             <p className="text-ghoul-muted text-sm md:text-base max-w-2xl mx-auto">
-              6 sites live | GOO GHOUL™ trademark accepted | Game live | Seeking partnerships
+              10 ghoul sites live | GOO GHOUL™ trademark accepted | Game live | Seeking partnerships
             </p>
           </div>
 
@@ -418,7 +418,7 @@ export default function Home() {
             >
               Request Deck
               <ArrowRight className="w-4 h-4" />
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -481,7 +481,7 @@ export default function Home() {
             >
               <Ghost className="w-3 h-3" />
               Explore the GHOULVERSE
-            </div>
+            </a>
             <span className="text-ghoul-muted/30 hidden sm:inline">|</span>
             <a
               href="https://www.ghoulverse.com/play/"
@@ -491,7 +491,7 @@ export default function Home() {
             >
               <Gamepad2 className="w-3 h-3" />
               Play GOO RUNNER
-            </div>
+            </a>
           </div>
 
           <div className="reveal mb-4 flex items-center justify-center gap-3 text-[10px] tracking-wider uppercase text-[#78716c]/30">
